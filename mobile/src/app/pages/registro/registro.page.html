@@ -1,0 +1,124 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>GastoSnap - Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="auth-container">
+    <ion-card>
+      <ion-card-content>
+        <form #registroForm="ngForm" (ngSubmit)="onSubmit(registroForm)" novalidate>
+          <ion-item lines="outline" class="ion-margin-bottom">
+            <ion-input
+              label="Nombre completo"
+              labelPlacement="floating"
+              type="text"
+              name="nombre"
+              [(ngModel)]="nombre"
+              #nombreCtrl="ngModel"
+              required
+              minlength="2"
+              placeholder="Tu nombre"
+            ></ion-input>
+          </ion-item>
+          @if (nombreCtrl.invalid && (nombreCtrl.touched || nombreCtrl.dirty)) {
+            <ion-note color="danger" class="field-error">
+              @if (nombreCtrl.errors?.['required']) {
+                El nombre es obligatorio.
+              } @else if (nombreCtrl.errors?.['minlength']) {
+                El nombre debe tener al menos 2 caracteres.
+              }
+            </ion-note>
+          }
+
+          <ion-item lines="outline" class="ion-margin-bottom">
+            <ion-input
+              label="Correo electrónico"
+              labelPlacement="floating"
+              type="email"
+              name="correo"
+              [(ngModel)]="correo"
+              #correoCtrl="ngModel"
+              required
+              email
+              placeholder="tu@correo.com"
+            ></ion-input>
+          </ion-item>
+          @if (correoCtrl.invalid && (correoCtrl.touched || correoCtrl.dirty)) {
+            <ion-note color="danger" class="field-error">
+              @if (correoCtrl.errors?.['required']) {
+                El correo es obligatorio.
+              } @else if (correoCtrl.errors?.['email']) {
+                Ingresa un correo electrónico válido.
+              }
+            </ion-note>
+          }
+
+          <ion-item lines="outline" class="ion-margin-bottom">
+            <ion-input
+              label="Contraseña"
+              labelPlacement="floating"
+              type="password"
+              name="password"
+              [(ngModel)]="password"
+              #passwordCtrl="ngModel"
+              required
+              minlength="6"
+            ></ion-input>
+          </ion-item>
+          @if (passwordCtrl.invalid && (passwordCtrl.touched || passwordCtrl.dirty)) {
+            <ion-note color="danger" class="field-error">
+              @if (passwordCtrl.errors?.['required']) {
+                La contraseña es obligatoria.
+              } @else if (passwordCtrl.errors?.['minlength']) {
+                Mínimo 6 caracteres.
+              }
+            </ion-note>
+          }
+
+          <ion-item lines="outline" class="ion-margin-bottom">
+            <ion-input
+              label="Confirmar contraseña"
+              labelPlacement="floating"
+              type="password"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              #confirmCtrl="ngModel"
+              required
+            ></ion-input>
+          </ion-item>
+          @if (
+            (confirmCtrl.touched || confirmCtrl.dirty) &&
+            (confirmCtrl.invalid || !passwordsCoinciden)
+          ) {
+            <ion-note color="danger" class="field-error">
+              @if (confirmCtrl.errors?.['required']) {
+                Debes confirmar la contraseña.
+              } @else if (!passwordsCoinciden) {
+                Las contraseñas no coinciden.
+              }
+            </ion-note>
+          }
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="ion-margin-top"
+            [disabled]="registroForm.invalid || !passwordsCoinciden || cargando"
+          >
+            <ion-icon slot="start" name="person-add-outline"></ion-icon>
+            Crear Cuenta
+          </ion-button>
+        </form>
+
+        <div class="auth-footer ion-text-center ion-margin-top">
+          <ion-text color="medium">¿Ya tienes cuenta?</ion-text>
+          <ion-button fill="clear" size="small" routerLink="/login">
+            Inicia sesión
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

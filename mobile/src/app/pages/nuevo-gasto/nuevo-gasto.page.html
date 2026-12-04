@@ -1,0 +1,182 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/gastos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo Gasto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="gastoForm" (ngSubmit)="guardarGasto()" novalidate>
+    <ion-card>
+      <ion-card-content>
+        <ion-item lines="outline" class="ion-margin-bottom">
+          <ion-input
+            label="Descripción *"
+            labelPlacement="floating"
+            type="text"
+            formControlName="descripcion"
+            placeholder="Ej. Almuerzo ejecutivo"
+          ></ion-input>
+        </ion-item>
+        @if (gastoForm.get('descripcion')?.touched && gastoForm.get('descripcion')?.invalid) {
+          <ion-note color="danger" class="field-error">
+            @if (gastoForm.get('descripcion')?.errors?.['required']) {
+              La descripción es obligatoria.
+            } @else if (gastoForm.get('descripcion')?.errors?.['minlength']) {
+              Debe tener al menos 3 caracteres.
+            } @else if (gastoForm.get('descripcion')?.errors?.['maxlength']) {
+              Máximo 50 caracteres permitidos.
+            }
+          </ion-note>
+        }
+
+        <ion-item lines="outline" class="ion-margin-bottom">
+          <ion-input
+            label="Monto (Q) *"
+            labelPlacement="floating"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            formControlName="monto"
+            placeholder="0.00"
+          ></ion-input>
+        </ion-item>
+        @if (gastoForm.get('monto')?.touched && gastoForm.get('monto')?.invalid) {
+          <ion-note color="danger" class="field-error">
+            @if (gastoForm.get('monto')?.errors?.['required']) {
+              El monto es obligatorio.
+            } @else if (gastoForm.get('monto')?.errors?.['min']) {
+              El monto debe ser mayor que 0.
+            } @else if (gastoForm.get('monto')?.errors?.['pattern']) {
+              El monto debe tener máximo 2 decimales.
+            }
+          </ion-note>
+        }
+
+        <ion-item lines="outline" class="ion-margin-bottom">
+          <ion-select
+            label="Categoría *"
+            labelPlacement="floating"
+            interface="popover"
+            formControlName="categoria"
+            placeholder="Selecciona una categoría"
+          >
+            @for (cat of categorias; track cat) {
+              <ion-select-option [value]="cat">{{ cat }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        @if (gastoForm.get('categoria')?.touched && gastoForm.get('categoria')?.invalid) {
+          <ion-note color="danger" class="field-error">
+            La categoría es obligatoria.
+          </ion-note>
+        }
+
+        <div class="datetime-wrapper ion-margin-bottom">
+          <ion-label class="datetime-label">Fecha del gasto *</ion-label>
+          <ion-datetime
+            presentation="date"
+            formControlName="fecha"
+            [max]="maxDate"
+            [preferWheel]="false"
+          ></ion-datetime>
+        </div>
+        @if (gastoForm.get('fecha')?.touched && gastoForm.get('fecha')?.invalid) {
+          <ion-note color="danger" class="field-error">
+            @if (gastoForm.get('fecha')?.errors?.['required']) {
+              La fecha es obligatoria.
+            } @else if (gastoForm.get('fecha')?.errors?.['fechaFutura']) {
+              No se permiten fechas futuras.
+            } @else {
+              La fecha ingresada no es válida.
+            }
+          </ion-note>
+        }
+
+        <ion-item lines="outline" class="ion-margin-bottom">
+          <ion-textarea
+            [label]="notaObligatoria ? 'Nota (obligatoria para Otros) *' : 'Nota (opcional)'"
+            labelPlacement="floating"
+            rows="3"
+            formControlName="nota"
+            placeholder="Detalles adicionales del gasto"
+          ></ion-textarea>
+        </ion-item>
+        @if (gastoForm.get('nota')?.touched && gastoForm.get('nota')?.invalid) {
+          <ion-note color="danger" class="field-error">
+            @if (gastoForm.get('nota')?.errors?.['required']) {
+              La nota es obligatoria cuando la categoría es "Otros".
+            } @else if (gastoForm.get('nota')?.errors?.['maxlength']) {
+              La nota no puede exceder 150 caracteres.
+            }
+          </ion-note>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-content>
+        <div class="camera-header">
+          <div>
+            <h3>Fotografía del recibo</h3>
+            <p class="camera-hint">
+              @if (requiereFoto) {
+                <ion-text color="danger">
+                  Obligatoria para gastos mayores o iguales a Q100.00.
+                </ion-text>
+              } @else {
+                Opcional para gastos menores a Q100.00.
+              }
+            </p>
+          </div>
+        </div>
+
+        @if (permisoDenegadoMensaje) {
+          <ion-note color="danger" class="permission-error">
+            {{ permisoDenegadoMensaje }}
+          </ion-note>
+        }
+
+        @if (fotoDataUrl) {
+          <div class="preview-container">
+            <img [src]="fotoDataUrl" alt="Vista previa del recibo" class="recibo-preview" />
+            <ion-button
+              expand="block"
+              fill="outline"
+              color="secondary"
+              type="button"
+              (click)="tomarFoto()"
+            >
+              <ion-icon slot="start" name="refresh-outline"></ion-icon>
+              Volver a tomar foto
+            </ion-button>
+          </div>
+        } @else {
+          <ion-button
+            expand="block"
+            fill="outline"
+            color="primary"
+            type="button"
+            (click)="tomarFoto()"
+          >
+            <ion-icon slot="start" name="camera-outline"></ion-icon>
+            Tomar foto del recibo
+          </ion-button>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button
+      expand="block"
+      type="submit"
+      size="large"
+      class="save-button"
+      [disabled]="!puedeGuardar"
+    >
+      <ion-icon slot="start" name="save-outline"></ion-icon>
+      Guardar Gasto
+    </ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,17 @@
+.auth-container {
+  max-width: 440px;
+  margin: 16px auto;
+}
+
+.field-error {
+  display: block;
+  font-size: 0.82rem;
+  margin: -8px 4px 12px;
+}
+
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}

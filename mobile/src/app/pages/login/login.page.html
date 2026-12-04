@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>GastoSnap - Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="auth-container">
+    <div class="brand-header">
+      <ion-icon name="wallet-outline" color="primary" class="brand-icon"></ion-icon>
+      <h1>GastoSnap</h1>
+      <p>Controla tus gastos personales</p>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+        <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+          <ion-item lines="outline" class="ion-margin-bottom">
+            <ion-input
+              label="Correo electrónico"
+              labelPlacement="floating"
+              type="email"
+              name="correo"
+              [(ngModel)]="correo"
+              #correoCtrl="ngModel"
+              required
+              email
+              placeholder="tu@correo.com"
+            ></ion-input>
+          </ion-item>
+          @if (correoCtrl.invalid && (correoCtrl.touched || correoCtrl.dirty)) {
+            <ion-note color="danger" class="field-error">
+              @if (correoCtrl.errors?.['required']) {
+                El correo es obligatorio.
+              } @else if (correoCtrl.errors?.['email']) {
+                Ingresa un correo electrónico válido.
+              }
+            </ion-note>
+          }
+
+          <ion-item lines="outline" class="ion-margin-top ion-margin-bottom">
+            <ion-input
+              label="Contraseña"
+              labelPlacement="floating"
+              type="password"
+              name="password"
+              [(ngModel)]="password"
+              #passwordCtrl="ngModel"
+              required
+              minlength="6"
+            ></ion-input>
+          </ion-item>
+          @if (passwordCtrl.invalid && (passwordCtrl.touched || passwordCtrl.dirty)) {
+            <ion-note color="danger" class="field-error">
+              @if (passwordCtrl.errors?.['required']) {
+                La contraseña es obligatoria.
+              } @else if (passwordCtrl.errors?.['minlength']) {
+                La contraseña debe tener al menos 6 caracteres.
+              }
+            </ion-note>
+          }
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="ion-margin-top"
+            [disabled]="loginForm.invalid || cargando"
+          >
+            <ion-icon slot="start" name="log-in-outline"></ion-icon>
+            Iniciar Sesión
+          </ion-button>
+        </form>
+
+        <div class="auth-footer ion-text-center ion-margin-top">
+          <ion-text color="medium">¿No tienes cuenta?</ion-text>
+          <ion-button fill="clear" size="small" routerLink="/registro">
+            Regístrate aquí
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

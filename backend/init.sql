@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS usuarios (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  correo VARCHAR(180) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  creado_en TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS gastos (
+  id SERIAL PRIMARY KEY,
+  usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  descripcion VARCHAR(50) NOT NULL,
+  monto NUMERIC(10, 2) NOT NULL CHECK (monto > 0),
+  categoria VARCHAR(50) NOT NULL,
+  fecha DATE NOT NULL,
+  nota VARCHAR(150),
+  recibo_url VARCHAR(500),
+  creado_en TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_gastos_usuario_fecha ON gastos (usuario_id, fecha DESC, id DESC);

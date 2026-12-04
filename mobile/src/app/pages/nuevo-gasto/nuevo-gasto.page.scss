@@ -1,0 +1,59 @@
+.field-error {
+  display: block;
+  font-size: 0.82rem;
+  margin: -8px 4px 12px;
+}
+
+.datetime-wrapper {
+  border: 1px solid var(--ion-color-medium-tint, #cbd5e1);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.datetime-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ion-color-medium);
+  margin-bottom: 6px;
+}
+
+.camera-header {
+  h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .camera-hint {
+    margin: 0 0 12px;
+    font-size: 0.86rem;
+    color: var(--ion-color-medium);
+  }
+}
+
+.permission-error {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recibo-preview {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.save-button {
+  margin-top: 16px;
+  margin-bottom: 24px;
+}

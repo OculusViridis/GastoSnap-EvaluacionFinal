@@ -1,0 +1,116 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      {{ usuario?.nombre || 'Usuario' }} · {{ carneDigitos }}
+    </ion-title>
+    <ion-button slot="end" fill="clear" color="light" (click)="cerrarSesion()" aria-label="Cerrar sesión">
+      <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card class="summary-card">
+    <ion-card-content>
+      <div class="summary-top">
+        <div>
+          <ion-text color="medium" class="summary-label">Total acumulado</ion-text>
+          <h2 class="summary-total">Q {{ totalAcumulado | number:'1.2-2' }}</h2>
+        </div>
+        <ion-chip color="primary" outline>
+          {{ gastosFiltrados.length }} {{ gastosFiltrados.length === 1 ? 'gasto' : 'gastos' }}
+        </ion-chip>
+      </div>
+
+      <ion-item lines="none" class="filter-item">
+        <ion-select
+          label="Filtrar por categoría"
+          labelPlacement="stacked"
+          interface="popover"
+          [(ngModel)]="categoriaSeleccionada"
+        >
+          @for (cat of categoriasFiltro; track cat) {
+            <ion-select-option [value]="cat">{{ cat }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  @if (cargando) {
+    <div class="state-box">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Cargando gastos...</p>
+    </div>
+  } @else if (gastosFiltrados.length === 0) {
+    <div class="state-box">
+      <ion-icon name="receipt-outline" color="medium" class="empty-icon"></ion-icon>
+      <h3>No hay gastos registrados</h3>
+      <p>Presiona el botón + para agregar tu primer gasto.</p>
+    </div>
+  } @else {
+    <ion-list lines="none" class="gastos-list">
+      @for (gasto of gastosFiltrados; track gasto.id) {
+        <ion-item-sliding #slidingItem>
+          <ion-item class="sliding-wrapper">
+            <ion-card class="gasto-card">
+              <ion-card-content class="gasto-card-content">
+                <div class="gasto-main">
+                  <div class="gasto-info">
+                    <div class="gasto-header">
+                      <h3>{{ gasto.descripcion }}</h3>
+                      <span class="gasto-monto">Q {{ gasto.monto | number:'1.2-2' }}</span>
+                    </div>
+
+                    <div class="gasto-meta">
+                      <ion-chip color="primary" class="cat-chip">
+                        {{ gasto.categoria }}
+                      </ion-chip>
+                      <span class="gasto-fecha">
+                        <ion-icon name="calendar-outline"></ion-icon>
+                        {{ gasto.fecha }}
+                      </span>
+                    </div>
+
+                    @if (gasto.nota) {
+                      <p class="gasto-nota">{{ gasto.nota }}</p>
+                    }
+                  </div>
+
+                  <div class="gasto-actions">
+                    @if (gasto.recibo_url) {
+                      <ion-thumbnail class="recibo-thumb">
+                        <img [src]="gasto.recibo_url" alt="Recibo" />
+                      </ion-thumbnail>
+                    }
+                    <ion-button
+                      fill="clear"
+                      color="danger"
+                      size="small"
+                      (click)="confirmarEliminar(gasto)"
+                      aria-label="Eliminar gasto"
+                    >
+                      <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                    </ion-button>
+                  </div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-item>
+
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="confirmarEliminar(gasto, slidingItem)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      }
+    </ion-list>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="primary" routerLink="/nuevo-gasto" aria-label="Nuevo gasto">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

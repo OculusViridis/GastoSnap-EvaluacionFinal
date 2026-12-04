@@ -1,0 +1,7 @@
+node_modules/
+mobile/www/
+mobile/android/.gradle/
+mobile/android/build/
+.env
+backend/uploads/*
+!backend/uploads/.gitkeep

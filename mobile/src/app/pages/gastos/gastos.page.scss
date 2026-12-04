@@ -1,0 +1,139 @@
+.summary-card {
+  margin: 0 0 16px;
+  border-radius: 14px;
+}
+
+.summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  display: block;
+}
+
+.summary-total {
+  margin: 4px 0 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.filter-item {
+  --background: #f1f5f9;
+  --border-radius: 10px;
+}
+
+.state-box {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--ion-color-medium);
+
+  .empty-icon {
+    font-size: 56px;
+    margin-bottom: 8px;
+  }
+
+  h3 {
+    margin: 4px 0;
+    color: var(--ion-text-color);
+  }
+}
+
+.gastos-list {
+  background: transparent;
+  padding-bottom: 76px;
+}
+
+.sliding-wrapper {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --background: transparent;
+  margin-bottom: 10px;
+}
+
+.gasto-card {
+  width: 100%;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.gasto-card-content {
+  padding: 12px 14px;
+}
+
+.gasto-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.gasto-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gasto-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.gasto-monto {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ion-color-primary);
+  white-space: nowrap;
+}
+
+.gasto-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.cat-chip {
+  height: 24px;
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+.gasto-fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--ion-color-medium);
+}
+
+.gasto-nota {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: var(--ion-color-medium);
+}
+
+.gasto-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.recibo-thumb {
+  --size: 52px;
+  --border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}

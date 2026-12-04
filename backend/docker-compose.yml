@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gastosnap_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-gastosnap}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-gastosnap123}
+      POSTGRES_DB: ${DB_NAME:-gastosnap}
+    ports:
+      - "5432:5432"
+    volumes:
+      - gastosnap_postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  gastosnap_postgres_data:
